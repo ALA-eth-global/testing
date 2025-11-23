@@ -6,7 +6,7 @@ A probabilistic backtesting engine that evaluates dynamic liquidity provisioning
 
 ## 📚 Mathematical Framework
 
-Based on the formal evaluation framework in the LaTeX document, this engine simulates:
+Based on the formal evaluation framework documented in `frontend/public/ALA_hackathon (3).pdf`, this engine simulates:
 
 - **Dynamic Fee Adjustments** (per block)
 - **Delta Parameter** (spread capture/subsidization)
@@ -62,8 +62,9 @@ Run backtest with constant strategy parameters.
 {
   "success": true,
   "summary": {
-    "alpha": 1234.56,
+    "alpha": 0.0123,
     "alphaPercent": 1.23,
+    "alphaAbsolute": 1234.56,
     "strategyNAV": 101234.56,
     "benchmarkNAV": 100000.00,
     "routingSuccessRate": 85.5,
@@ -244,10 +245,21 @@ Data is automatically downloaded and cached in `./data/`.
 ## 🔬 Output Metrics
 
 ### Alpha Metrics
-- **Alpha (Absolute):** Dollar outperformance vs benchmark
-- **Alpha (Percent):** Percentage outperformance
-- **Strategy NAV:** Final net asset value
-- **Benchmark NAV:** Static LP final value
+
+The **Alpha (α)** is calculated according to the evaluation metric defined in the framework:
+
+$$
+\alpha = \frac{\text{NAV}_{\text{strat}}(T) - \text{NAV}_{\text{bench}}(T)}{\text{NAV}_{\text{bench}}(T)}
+$$
+
+Where:
+- **α (Alpha):** Decimal outperformance ratio (e.g., 0.05 = 5% outperformance)
+- **Alpha Percent:** Alpha expressed as percentage (α × 100)
+- **Alpha Absolute:** Dollar difference (NAV_strat - NAV_bench) for reference
+- **Strategy NAV:** Final net asset value of the ALA strategy
+- **Benchmark NAV:** Final net asset value of static Uniswap V3 LP (f=0.3%, no rehypothecation)
+
+The benchmark represents a static Uniswap V3 position with default fees (0.3%) and no active management, as defined in the evaluation framework.
 
 ### Performance Metrics
 - **Routing Success Rate:** % of swaps captured

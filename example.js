@@ -38,8 +38,8 @@ async function runSimpleBacktest() {
 
     // Alpha
     console.log('🎯 ALPHA GENERATION:');
-    console.log(`   Alpha (Absolute): $${summary.alpha.toFixed(2)}`);
-    console.log(`   Alpha (Percent): ${summary.alphaPercent.toFixed(3)}%`);
+    console.log(`   Alpha (α): ${summary.alpha.toFixed(6)} (${summary.alphaPercent.toFixed(3)}%)`);
+    console.log(`   Alpha (Absolute): $${summary.alphaAbsolute.toFixed(2)}`);
     console.log(`   Strategy NAV: $${summary.strategyNAV.toFixed(2)}`);
     console.log(`   Benchmark NAV: $${summary.benchmarkNAV.toFixed(2)}`);
 
@@ -73,9 +73,9 @@ async function runSimpleBacktest() {
     // Verdict
     console.log('\n' + '='.repeat(70));
     if (summary.alpha > 0) {
-      console.log(`✅ STRATEGY WINS! Generated $${summary.alpha.toFixed(2)} more than benchmark`);
+      console.log(`✅ STRATEGY WINS! Outperformed benchmark by ${(summary.alpha * 100).toFixed(2)}% ($${summary.alphaAbsolute.toFixed(2)})`);
     } else {
-      console.log(`❌ BENCHMARK WINS. Strategy underperformed by $${Math.abs(summary.alpha).toFixed(2)}`);
+      console.log(`❌ BENCHMARK WINS. Strategy underperformed by ${(Math.abs(summary.alpha) * 100).toFixed(2)}% ($${Math.abs(summary.alphaAbsolute).toFixed(2)})`);
     }
     console.log('='.repeat(70) + '\n');
 
@@ -118,7 +118,8 @@ async function runAggressiveStrategy() {
 
     console.log('\n✅ BACKTEST COMPLETE!\n');
     console.log('🎯 ALPHA GENERATION:');
-    console.log(`   Alpha: $${summary.alpha.toFixed(2)} (${summary.alphaPercent.toFixed(3)}%)`);
+    console.log(`   Alpha (α): ${summary.alpha.toFixed(6)} (${summary.alphaPercent.toFixed(3)}%)`);
+    console.log(`   Alpha (Absolute): $${summary.alphaAbsolute.toFixed(2)}`);
     console.log(`   Routing Success: ${summary.routingSuccessRate.toFixed(2)}%`);
     console.log(`   Total Revenue: $${summary.totalRevenue.toFixed(2)}`);
     console.log(`   Gas Costs: $${summary.totalGasCosts.toFixed(2)}`);
@@ -159,7 +160,8 @@ async function runConservativeStrategy() {
 
     console.log('\n✅ BACKTEST COMPLETE!\n');
     console.log('🎯 ALPHA GENERATION:');
-    console.log(`   Alpha: $${summary.alpha.toFixed(2)} (${summary.alphaPercent.toFixed(3)}%)`);
+    console.log(`   Alpha (α): ${summary.alpha.toFixed(6)} (${summary.alphaPercent.toFixed(3)}%)`);
+    console.log(`   Alpha (Absolute): $${summary.alphaAbsolute.toFixed(2)}`);
     console.log(`   Routing Success: ${summary.routingSuccessRate.toFixed(2)}%`);
     console.log(`   Rebalances: ${summary.rebalanceCount} (gas optimized)`);
 

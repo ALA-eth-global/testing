@@ -100,7 +100,7 @@ app.post('/backtest', async (req, res) => {
       aaveAPY
     );
 
-    log(`Backtest complete: Alpha = $${results.alpha.toFixed(2)} (${results.alphaPercent.toFixed(2)}%)`);
+    log(`Backtest complete: Alpha = ${(results.alpha * 100).toFixed(2)}% (${results.alphaAbsolute.toFixed(2)} absolute)`);
 
     // Return results
     res.json({
@@ -110,8 +110,9 @@ app.post('/backtest', async (req, res) => {
       initialCapital,
       results,
       summary: {
-        alpha: results.alpha,
+        alpha: results.alpha, // α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T) as decimal
         alphaPercent: results.alphaPercent,
+        alphaAbsolute: results.alphaAbsolute,
         strategyNAV: results.strategyNAV,
         benchmarkNAV: results.benchmarkNAV,
         totalSwapsExecuted: results.metrics.totalSwapsExecuted,
@@ -187,7 +188,7 @@ app.post('/backtest/simple', async (req, res) => {
       aaveAPY
     );
 
-    log(`Backtest complete: Alpha = $${results.alpha.toFixed(2)} (${results.alphaPercent.toFixed(2)}%)`);
+    log(`Backtest complete: Alpha = ${(results.alpha * 100).toFixed(2)}% (${results.alphaAbsolute.toFixed(2)} absolute)`);
 
     // Return results
     res.json({
@@ -203,8 +204,9 @@ app.post('/backtest/simple', async (req, res) => {
       },
       results,
       summary: {
-        alpha: results.alpha,
+        alpha: results.alpha, // α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T) as decimal
         alphaPercent: results.alphaPercent,
+        alphaAbsolute: results.alphaAbsolute,
         strategyNAV: results.strategyNAV,
         benchmarkNAV: results.benchmarkNAV,
         totalSwapsExecuted: results.metrics.totalSwapsExecuted,

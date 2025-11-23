@@ -225,7 +225,9 @@ class Backtester {
     // Store history
     const strategyNAV = this.getStrategyNAV();
     const benchmarkNAV = this.getBenchmarkNAV();
-    const alpha = strategyNAV - benchmarkNAV;
+    // Alpha formula: α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T)
+    // Reference: frontend/public/ALA_hackathon (3).pdf, Section 4
+    const alpha = benchmarkNAV > 0 ? (strategyNAV - benchmarkNAV) / benchmarkNAV : 0;
     
     this.history.push({
       blockNumber,
@@ -237,7 +239,7 @@ class Backtester {
       strategyNAV,
       benchmarkNAV,
       alpha,
-      alphaPercent: (alpha / benchmarkNAV) * 100,
+      alphaPercent: alpha * 100, // Convert to percentage for display
       
       // Strategy breakdown
       strategy: {
@@ -444,12 +446,22 @@ class Backtester {
 
   /**
    * Get final results
+   * 
+   * Alpha formula as defined in the evaluation framework:
+   * α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T)
+   * 
+   * Reference: frontend/public/ALA_hackathon (3).pdf, Section 4 "Evaluation Metric"
+   * 
+   * The benchmark is a static Uniswap V3 position with f=0.003 (0.3%),
+   * no rehypothecation, and standard gas costs only for initialization.
    */
   getFinalResults() {
     const strategyNAV = this.getStrategyNAV();
     const benchmarkNAV = this.getBenchmarkNAV();
-    const alpha = strategyNAV - benchmarkNAV;
-    const alphaPercent = (alpha / benchmarkNAV) * 100;
+    // Alpha formula: α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T)
+    // Returns decimal (e.g., 0.05 = 5% outperformance)
+    const alpha = benchmarkNAV > 0 ? (strategyNAV - benchmarkNAV) / benchmarkNAV : 0;
+    const alphaPercent = alpha * 100; // Convert to percentage for display
 
     // Calculate additional metrics
     const routingSuccessRate = this.metrics.totalSwapsAttempted > 0
@@ -466,8 +478,9 @@ class Backtester {
       : 0;
 
     return {
-      alpha,
-      alphaPercent,
+      alpha, // α = (NAV_strat(T) - NAV_bench(T)) / NAV_bench(T) as decimal
+      alphaPercent, // Alpha as percentage (alpha * 100)
+      alphaAbsolute: strategyNAV - benchmarkNAV, // Absolute dollar difference for reference
       strategyNAV,
       benchmarkNAV,
       initialCapital: this.initialCapital,
